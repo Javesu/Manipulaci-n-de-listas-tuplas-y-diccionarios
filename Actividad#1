@@ -1,0 +1,29 @@
+carreras = ("Ingeniería de Software", "Contabilidad", "Derecho")
+personas = [
+    ("Juan", "Pérez", 38, 0),
+    ("Carlos", "Santana", 29, 1),
+    ("Raúl", "Sosa", 19, 2)
+]
+estudiantes = []
+
+for _ in range(5):
+    nombre = input("Nombre: ")
+    apellido = input("Apellido: ")
+    edad = int(input("Edad: "))
+    carrera = int(input("Carrera (0, 1 o 2): "))
+    
+    personas.append((nombre, apellido, edad, carrera))
+    print("")
+
+for p in personas:
+    nombre_carrera = carreras[p[3]]
+    estudiante_dict = {
+        "nombre": p[0],
+        "apellido": p[1],
+        "edad": p[2],
+        "carrera": nombre_carrera
+    }
+    estudiantes.append(estudiante_dict)
+
+for est in estudiantes:
+    print(f"{est['nombre']} {est['apellido']} tiene {est['edad']} años y estudia {est['carrera']}")
